@@ -1,0 +1,321 @@
+/* Кітап оқу — каталог және алаңдатпайтын PDF оқу режимі. */
+
+.reading-main .page-header { margin-bottom: 24px; padding: 8px 0 4px; }
+.reading-main .page-header h1 { font-size: clamp(30px, 4vw, 44px); font-weight: 800; letter-spacing: -.04em; }
+.reading-main .page-header .lead { max-width: 58ch; font-size: 16px; }
+
+/* ---------- Catalog ---------- */
+
+.catalog-section {
+  padding: clamp(22px, 3.5vw, 34px);
+  border-radius: calc(var(--radius-xl) + 4px);
+  box-shadow: 0 14px 42px rgb(15 23 42 / 5%);
+}
+
+.catalog-heading-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.section-eyebrow { margin-bottom: 4px; }
+.catalog-heading-row h2 { font-size: clamp(21px, 2.4vw, 27px); font-weight: 800; letter-spacing: -.025em; }
+
+.book-count {
+  padding: 5px 11px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.book-count:empty { display: none; }
+
+.subject-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 22px 0 22px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+}
+
+.subject-filters .subject-filter { min-height: 36px; background: var(--surface); }
+
+.catalog-status { margin: 0 0 15px; color: var(--subtle); font-size: 14px; }
+.catalog-status:empty { display: none; }
+.catalog-status.is-error {
+  padding: 12px 14px;
+  border: 1px solid var(--danger-border);
+  border-radius: var(--radius-lg);
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* Book card (reading.js жасайды) */
+.book-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius-xl) + 1px);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgb(15 23 42 / 3%);
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+.book-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 18px 38px rgb(15 23 42 / 10%);
+  transform: translateY(-4px);
+}
+.book-card.is-unavailable { opacity: .72; }
+
+.book-cover {
+  position: relative;
+  display: flex;
+  min-height: 194px;
+  align-items: flex-end;
+  overflow: hidden;
+  padding: 52px 23px 24px 30px;
+  background-color: #101a2a;
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 5%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 5%) 1px, transparent 1px);
+  background-size: 26px 26px;
+  color: #f8fafc;
+}
+
+.book-cover::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 7px;
+  background: #1d4ed8;
+  content: "";
+}
+
+.book-cover::after {
+  position: absolute;
+  top: 19px;
+  left: 30px;
+  color: #93c5fd;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .11em;
+  content: "INFOBYTE · ОҚУЛЫҚ";
+}
+
+.book-card:nth-child(3n + 2) .book-cover::before { background: #0891b2; }
+.book-card:nth-child(3n + 3) .book-cover::before { background: #64748b; }
+
+.book-cover-title {
+  position: relative;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+}
+
+.book-card-body { display: grid; flex: 1; gap: 6px; align-content: start; padding: 18px 20px 20px; }
+
+.book-grade {
+  width: fit-content;
+  margin-bottom: 3px;
+  padding: 3px 9px;
+  border: 1px solid var(--accent-border);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+.book-title { color: var(--ink); font-size: 15px; font-weight: 700; line-height: 1.45; overflow-wrap: anywhere; }
+.book-subject { color: var(--accent); font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+
+.book-meta {
+  display: grid;
+  gap: 3px;
+  margin-top: 7px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  color: var(--subtle);
+  font-size: 12px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.book-meta strong { color: var(--muted); font-weight: 600; }
+.availability { margin-top: 4px; color: var(--danger); font-size: 12px; font-weight: 700; }
+
+.empty-catalog {
+  display: grid;
+  grid-column: 1 / -1;
+  min-height: 240px;
+  align-content: center;
+  justify-items: center;
+  padding: 32px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-xl);
+  background: var(--bg);
+  color: var(--muted);
+  text-align: center;
+}
+
+.empty-catalog-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 13px;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--surface);
+  color: var(--accent);
+  font-size: 20px;
+}
+
+.empty-catalog h3 { margin-bottom: 5px; font-size: 16px; }
+.empty-catalog p { max-width: 450px; font-size: 14px; line-height: 1.65; }
+
+/* ---------- Reader ---------- */
+
+.reader-view { min-width: 0; }
+
+.reader-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.back-button span { font-size: 16px; }
+.reader-label { color: var(--subtle); font-size: 11px; font-weight: 700; letter-spacing: .08em; }
+
+.reader-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 18px;
+  padding: clamp(20px, 3vw, 28px);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius-xl) + 2px);
+  background: var(--surface);
+}
+
+.reader-meta { margin-bottom: 7px; color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: .03em; }
+
+.reader-heading h1 {
+  font-size: clamp(24px, 3.4vw, 36px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -.035em;
+  overflow-wrap: anywhere;
+}
+
+.reader-authors { margin-top: 7px; color: var(--muted); font-size: 14px; line-height: 1.55; overflow-wrap: anywhere; }
+.open-pdf { flex: none; min-height: 44px; }
+.reader-status { margin: 0 0 13px; color: var(--subtle); font-size: 14px; }
+.reader-status:empty { display: none; }
+.reader-status.is-error { color: var(--danger); }
+
+.pdf-frame-wrap {
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: calc(var(--radius-xl) + 2px);
+  background: var(--surface-muted);
+  box-shadow: 0 18px 50px rgb(15 23 42 / 9%);
+}
+
+.pdf-frame-wrap iframe {
+  display: block;
+  width: 100%;
+  height: min(78vh, 1050px);
+  min-height: 560px;
+  border: 0;
+  background: var(--surface-muted);
+}
+
+.pdf-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 22px;
+  border: 1px solid var(--danger-border);
+  border-radius: var(--radius-xl);
+  background: var(--danger-soft);
+}
+
+.pdf-error-icon {
+  display: grid;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--danger);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.pdf-error h2 { margin: 2px 0 4px; color: var(--danger); font-size: 16px; }
+.pdf-error p { color: var(--text); font-size: 14px; line-height: 1.65; }
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1100px) {
+  .books-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 620px) {
+  .catalog-section { padding: 18px; }
+  .subject-filters {
+    flex-wrap: nowrap;
+    margin-right: -18px;
+    padding-right: 18px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .subject-filter { flex: none; }
+
+  .books-grid { grid-template-columns: minmax(0, 1fr); gap: 13px; }
+  .book-card { display: grid; grid-template-columns: minmax(112px, 35%) minmax(0, 1fr); }
+  .book-cover { min-height: 100%; padding: 48px 14px 16px 22px; }
+  .book-cover::before { width: 6px; }
+  .book-cover::after { top: 17px; left: 22px; font-size: 8px; }
+  .book-cover-title { font-size: 15px; -webkit-line-clamp: 5; }
+  .book-card-body { align-content: center; padding: 14px; }
+  .book-title { font-size: 14px; }
+  .book-meta { font-size: 11px; }
+
+  .reader-topline,
+  .reader-heading { align-items: flex-start; flex-direction: column; }
+  .reader-heading { padding: 20px; }
+  .open-pdf { width: 100%; }
+  .pdf-frame-wrap iframe { height: 70vh; min-height: 460px; }
+}

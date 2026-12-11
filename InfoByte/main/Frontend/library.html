@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Кітапхана · InfoByte</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/shared/css/common.css?v=20261207-brand">
+  <style>
+    /* Кітапхана — page styles. Tokens and the cabinet shell come from /shared/css/common.css. */
+
+    html { scrollbar-gutter: stable; }
+    body:has(#viewer[open]) { overflow: hidden; }
+
+    /* Search block */
+    .hero { margin-bottom: 20px; padding: 20px; }
+
+    .search { display: flex; gap: 8px; }
+
+    .search-field { position: relative; flex: 1; min-width: 0; }
+    .search-field .icon {
+      position: absolute; top: 50%; left: 14px;
+      width: 20px; height: 20px;
+      color: var(--placeholder); pointer-events: none; transform: translateY(-50%);
+    }
+    .search input { min-height: 48px; padding-left: 44px; font-size: 15px; }
+    .search .go { min-height: 48px; padding: 0 24px; font-size: 15px; }
+
+    .examples { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+    .examples-label { margin-right: 4px; color: var(--subtle); font-size: 13px; font-weight: 500; }
+
+    /* Results */
+    .card { padding: clamp(20px, 3vw, 28px); min-height: 220px; }
+    .card .eyebrow { margin-bottom: 6px; }
+    .card h2 { margin: 0 0 12px; font-size: clamp(19px, 2vw, 22px); overflow-wrap: anywhere; }
+    .card.is-problem h2 { color: var(--danger); }
+
+    .notice {
+      margin: 0 0 16px; padding: 10px 14px;
+      border: 1px solid var(--warning-border); border-radius: var(--radius);
+      background: var(--warning-soft); color: var(--warning); font-size: 14px;
+    }
+
+    #message { max-width: 72ch; color: var(--muted); font-size: 15px; line-height: 1.65; overflow-wrap: anywhere; }
+
+    .passages { display: grid; gap: 12px; }
+    .passage {
+      padding: clamp(16px, 2.4vw, 22px);
+      border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface);
+      transition: border-color .15s ease;
+    }
+    .passage:hover { border-color: var(--border-strong); }
+    .passage h3 { margin: 0 0 2px; font-size: 15px; }
+    .meta { margin: 0 0 12px; color: var(--subtle); font-size: 13px; }
+    .meta strong { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+    .excerpt {
+      max-width: 72ch; padding-left: 14px; border-left: 2px solid var(--border);
+      color: var(--text); font-size: 16px; line-height: 1.75; overflow-wrap: anywhere;
+    }
+    .excerpt mark { padding: 1px 2px; border-radius: 3px; background: #fef08a; color: var(--ink); }
+
+    .nav {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 36px; padding: 0 14px;
+      border: 1px solid var(--border-strong); border-radius: var(--radius);
+      background: var(--surface); color: var(--ink); box-shadow: var(--shadow-xs);
+      font-size: 14px; font-weight: 500; cursor: pointer;
+      transition: background-color .15s ease, border-color .15s ease;
+    }
+    .nav:hover:not(:disabled) { border-color: var(--border-hover); background: var(--bg); }
+    .nav:disabled { opacity: .45; cursor: not-allowed; }
+    .passage .nav, #more { margin-top: 14px; }
+
+    /* PDF viewer dialog */
+    #viewer {
+      width: min(960px, calc(100% - 24px)); height: min(90dvh, 1000px);
+      max-height: calc(100% - 24px); padding: 0;
+      border: 1px solid var(--border); border-radius: var(--radius-xl);
+      color: var(--ink); background: var(--surface); box-shadow: var(--shadow-pop);
+    }
+    #viewer[open] { display: flex; flex-direction: column; }
+    #viewer::backdrop { background: rgb(15 23 42 / 55%); }
+    .viewer-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      padding: 12px 16px; border-bottom: 1px solid var(--border);
+    }
+    .viewer-heading { flex: 1 1 160px; min-width: 0; }
+    #viewer-title { margin: 0; font-size: 16px; overflow-wrap: anywhere; }
+    #viewer-position { margin: 0; color: var(--subtle); font-size: 13px; font-variant-numeric: tabular-nums; }
+    #viewer-scroll { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; background: var(--surface-muted); }
+    #viewer-status { margin: 16px; color: var(--muted); font-size: 14px; }
+    #viewer-page { position: relative; min-width: 38rem; max-width: 52rem; margin: 16px auto; box-shadow: var(--shadow-sm); }
+    #viewer-page img { display: block; width: 100%; }
+    .pdf-highlight {
+      position: absolute; background: rgb(250 204 21 / 55%); mix-blend-mode: multiply;
+      pointer-events: none;
+    }
+
+    @media (max-width: 560px) {
+      .hero { padding: 16px; }
+      .search { flex-direction: column; }
+      .search .go { width: 100%; }
+      .examples-label { width: 100%; }
+      .card { min-height: 0; }
+      .excerpt { padding-left: 12px; font-size: 15px; }
+    }
+  </style>
+  <link rel="stylesheet" href="/library.css?v=20261207-brand">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <a class="brand" href="/welcome.html" aria-label="InfoByte басты беті"><span class="brand-logo"><img src="/shared/img/infobyte-logo.png" width="2169" height="725" alt="InfoByte"></span></a>
+        <button class="menu-toggle" type="button" aria-controls="sidebar-panel" aria-expanded="false" aria-label="Мәзірді ашу">
+          <svg class="icon icon-menu" aria-hidden="true"><use href="/shared/img/icons.svg#menu"></use></svg>
+          <svg class="icon icon-close" aria-hidden="true"><use href="/shared/img/icons.svg#x"></use></svg>
+        </button>
+      </div>
+      <div class="sidebar-panel" id="sidebar-panel">
+        <div class="sidebar-caption">ОҚУ КАБИНЕТІ</div>
+        <nav class="sidebar-nav" aria-label="Негізгі мәзір">
+          <a href="/welcome.html"><svg class="icon" aria-hidden="true"><use href="/shared/img/icons.svg#home"></use></svg>Басты бет</a>
+          <a href="/library.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="/shared/img/icons.svg#library"></use></svg>Кітапхана</a>
+          <a href="/reading.html"><svg class="icon" aria-hidden="true"><use href="/shared/img/icons.svg#book-open"></use></svg>Кітап оқу</a>
+          <a href="/tests.html"><svg class="icon" aria-hidden="true"><use href="/shared/img/icons.svg#clipboard-check"></use></svg>ҰБТ тесттері</a>
+          <a href="/mistakes.html"><svg class="icon" aria-hidden="true"><use href="/shared/img/icons.svg#rotate"></use></svg>Қателер дәптері</a>
+          <a href="/progress.html"><svg class="icon" aria-hidden="true"><use href="/shared/img/icons.svg#chart"></use></svg>Нәтижелерім</a>
+          <a href="/practice/"><svg class="icon" aria-hidden="true"><use href="/shared/img/icons.svg#grid"></use></svg>Python Practice</a>
+        </nav>
+        <div class="sidebar-foot">
+          <button class="logout" id="logout" type="button"><svg class="icon" aria-hidden="true"><use href="/shared/img/icons.svg#logout"></use></svg>Аккаунттан шығу</button>
+          <p id="logout-status" class="sidebar-status" role="status"></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="app-top">
+        <span class="app-top-title">InfoByte оқу платформасы</span>
+        <a class="profile-pill" href="/welcome.html">← Басты бет</a>
+      </header>
+
+      <main class="app-content">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow hero-label">Информатика кітапханасы</p>
+            <h1>Кітаптан термин іздеу</h1>
+            <p class="lead">Сұрауды жазыңыз — біз оқулықтан сәйкес сөйлемді, кітап атауын және нақты PDF бетін көрсетеміз.</p>
+          </div>
+        </header>
+
+        <section class="hero surface" aria-label="Кітаптан термин іздеу">
+          <form id="search" class="search" role="search" autocomplete="off">
+            <label class="sr-only" for="term">Термин</label>
+            <div class="search-field">
+              <svg class="icon" aria-hidden="true"><use href="/shared/img/icons.svg#search"></use></svg>
+              <input id="term" class="input" name="q" type="text" inputmode="search" enterkeyhint="search"
+                     maxlength="120" placeholder="Терминді енгізіңіз">
+            </div>
+            <button class="go btn btn-primary" type="submit">Іздеу <svg class="icon" aria-hidden="true"><use href="/shared/img/icons.svg#search"></use></svg></button>
+          </form>
+
+          <div class="examples">
+            <span class="examples-label">Мысалы</span>
+            <button class="chip" type="button" data-term="Алгоритм">Алгоритм</button>
+            <button class="chip" type="button" data-term="Цикл">Цикл</button>
+            <button class="chip" type="button" data-term="Массив">Массив</button>
+          </div>
+        </section>
+
+        <section id="result" class="card surface" aria-labelledby="heading" aria-busy="false">
+          <p class="eyebrow">PDF кітапханасы</p>
+          <h2 id="heading" aria-live="polite">Қай терминді іздейсіз?</h2>
+          <p id="notice" class="notice" role="status" hidden></p>
+          <p id="message">Терминді енгізіңіз немесе жоғарыдағы мысалдардың бірін таңдаңыз.</p>
+          <div id="passages" class="passages"></div>
+          <button id="more" class="nav" type="button" hidden>Тағы көрсету</button>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <template id="passage-template">
+    <article class="passage">
+      <h3 class="book"></h3>
+      <p class="meta">PDF беті: <strong class="page-number"></strong></p>
+      <p class="excerpt"></p>
+      <button class="nav" type="button">Кітаптан көру</button>
+    </article>
+  </template>
+
+  <dialog id="viewer" aria-labelledby="viewer-title" aria-describedby="viewer-sentence">
+    <header class="viewer-bar">
+      <div class="viewer-heading">
+        <h2 id="viewer-title"></h2>
+        <p id="viewer-position" aria-live="polite"></p>
+      </div>
+      <button id="previous-page" class="nav" type="button" aria-label="Алдыңғы бет">←</button>
+      <button id="next-page" class="nav" type="button" aria-label="Келесі бет">→</button>
+      <button id="close-viewer" class="nav" type="button" autofocus>Жабу</button>
+    </header>
+    <p id="viewer-sentence" class="sr-only"></p>
+    <div id="viewer-scroll">
+      <p id="viewer-status" role="status"></p>
+      <div id="viewer-page" hidden></div>
+    </div>
+  </dialog>
+  <script src="/welcome.js?v=20261204" defer></script>
+  <script src="/shared/js/library.js"></script>
+</body>
+</html>

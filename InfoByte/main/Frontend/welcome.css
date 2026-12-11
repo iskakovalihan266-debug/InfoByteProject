@@ -1,0 +1,240 @@
+/* InfoByte оқу кабинеті — басты бет. Ортақ shell және токендер common.css файлынан келеді. */
+
+.welcome-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 184px;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: clamp(26px, 4vw, 42px);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius-xl) + 4px);
+  background: var(--surface);
+}
+
+.welcome-hero::before {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: -1;
+  width: min(42%, 460px);
+  background-image:
+    linear-gradient(to right, rgb(29 78 216 / 8%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(29 78 216 / 8%) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 55%);
+  mask-image: linear-gradient(90deg, transparent, #000 55%);
+  content: "";
+}
+
+.welcome-hero::after {
+  position: absolute;
+  top: 34px;
+  right: clamp(28px, 5vw, 68px);
+  z-index: -1;
+  width: 76px;
+  height: 76px;
+  border: 14px solid var(--accent-soft-2);
+  border-radius: 22px;
+  opacity: .85;
+  transform: rotate(12deg);
+  content: "";
+}
+
+.welcome-hero > div { max-width: 720px; }
+.welcome-hero h1 { font-size: clamp(30px, 4vw, 44px); font-weight: 800; letter-spacing: -.04em; }
+.welcome-hero .lead { max-width: 52ch; font-size: 16px; }
+
+/* Негізгі іздеу: беттегі басты әрекет. */
+.search {
+  display: grid;
+  grid-template-columns: minmax(180px, .55fr) minmax(340px, 1.45fr);
+  grid-template-rows: auto auto;
+  gap: 7px 28px;
+  margin-bottom: 44px;
+  padding: 22px 24px;
+  border-color: var(--border-strong);
+  border-radius: calc(var(--radius-xl) + 2px);
+  box-shadow: 0 14px 40px rgb(15 23 42 / 6%);
+}
+
+.search > label {
+  align-self: end;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.searchbar {
+  display: flex;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-items: center;
+  gap: 8px;
+}
+
+.search-field { position: relative; flex: 1; min-width: 0; }
+
+.search-field .icon {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  width: 20px;
+  height: 20px;
+  color: var(--accent);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.search-field .input {
+  min-height: 54px;
+  padding-left: 48px;
+  border-color: var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+  font-size: 15px;
+}
+
+.searchbar .btn { min-height: 54px; padding-inline: 22px; border-radius: var(--radius-lg); }
+.hint { grid-column: 1; color: var(--subtle); font-size: 13px; line-height: 1.5; }
+
+/* Бағыттар: бірдей шаблон карточкаларының орнына саналы, асимметриялы композиция. */
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: 18px;
+}
+
+.section-head > div { display: grid; gap: 4px; }
+.section-kicker { color: var(--accent) !important; font-size: 12px !important; font-weight: 700; letter-spacing: .04em; }
+.section-head h2 { font-size: clamp(22px, 2.4vw, 28px); font-weight: 800; letter-spacing: -.03em; }
+.section-head > span { color: var(--subtle); font-size: 14px; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  grid-column: span 4;
+  flex-direction: column;
+  min-height: 174px;
+  padding: 22px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius-xl) + 1px);
+  background: var(--surface);
+  color: var(--ink);
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+.card:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 16px 34px rgb(15 23 42 / 8%);
+  color: var(--ink);
+  transform: translateY(-3px);
+}
+
+.card-primary,
+.card-secondary { min-height: 218px; padding: 26px; }
+.card-primary { grid-column: span 7; border-color: #15243a; background: #101a2a; color: #fff; }
+.card-secondary { grid-column: span 5; border-color: var(--accent-border); background: var(--accent-soft); }
+
+.card-primary::before {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 6%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 6%) 1px, transparent 1px);
+  background-size: 30px 30px;
+  -webkit-mask-image: linear-gradient(135deg, transparent 25%, #000);
+  mask-image: linear-gradient(135deg, transparent 25%, #000);
+  content: "";
+  pointer-events: none;
+}
+
+.card-icon {
+  position: relative;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  margin-bottom: auto;
+  border: 1px solid var(--accent-border);
+  border-radius: 13px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.card-primary .card-icon { border-color: rgb(255 255 255 / 18%); background: rgb(255 255 255 / 9%); color: #fff; }
+.card-secondary .card-icon { background: var(--surface); }
+.card h3 { position: relative; margin-top: 22px; font-size: 17px; font-weight: 700; }
+.card p { position: relative; max-width: 44ch; margin-top: 5px; color: var(--muted); font-size: 14px; line-height: 1.55; }
+.card-primary h3 { color: #fff; font-size: 21px; }
+.card-primary p { color: #cbd5e1; font-size: 15px; }
+
+.card-arrow {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  width: 18px;
+  height: 18px;
+  color: var(--placeholder);
+  transition: color .2s ease, transform .2s ease;
+}
+
+.card-primary .card-arrow { color: #93c5fd; }
+.card:hover .card-arrow { color: var(--accent); transform: translate(2px, -2px); }
+.card-primary:hover { border-color: #27456f; color: #fff; }
+.card-primary:hover .card-arrow { color: #fff; }
+
+.note {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin-top: 24px;
+  padding: 17px 20px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.note .icon { flex: none; margin-top: 2px; color: var(--accent); }
+
+@media (max-width: 780px) {
+  .welcome-hero { min-height: 0; padding: 26px; }
+  .welcome-hero::after { display: none; }
+  .search { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 18px; }
+  .searchbar { grid-column: 1; grid-row: auto; }
+  .hint { grid-column: 1; }
+  .card-primary,
+  .card-secondary,
+  .card:not(.card-primary):not(.card-secondary) { grid-column: span 6; min-height: 190px; }
+}
+
+@media (max-width: 560px) {
+  .welcome-hero { margin-inline: -4px; padding: 22px 20px; }
+  .welcome-hero h1 { font-size: 30px; }
+  .search { margin-bottom: 34px; }
+  .searchbar { align-items: stretch; flex-direction: column; }
+  .searchbar .btn { width: 100%; }
+  .section-head > span { display: none; }
+  .cards { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .card-primary,
+  .card-secondary,
+  .card:not(.card-primary):not(.card-secondary) { grid-column: 1; min-height: 0; }
+  .card-primary,
+  .card-secondary { min-height: 190px; }
+  .note { padding: 15px 16px; }
+}

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="kk">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f8fb">
+    <meta name="description" content="Информатикадан ҰБТ тесттерін тапсырып, нәтижелеріңізді қараңыз.">
+    <title>ҰБТ тесттері · InfoByte</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="/shared/css/common.css?v=20261207-brand">
+    <link rel="stylesheet" href="/tests.css?v=20261207-brand">
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="sidebar-head">
+          <a class="brand" href="/welcome.html" aria-label="InfoByte басты беті"><span class="brand-logo"><img src="/shared/img/infobyte-logo.png" width="2169" height="725" alt="InfoByte"></span></a>
+          <button class="menu-toggle" type="button" aria-controls="sidebar-panel" aria-expanded="false" aria-label="Мәзірді ашу">
+            <svg class="icon icon-menu" aria-hidden="true"><use href="/shared/img/icons.svg#menu"></use></svg>
+            <svg class="icon icon-close" aria-hidden="true"><use href="/shared/img/icons.svg#x"></use></svg>
+          </button>
+        </div>
+        <div class="sidebar-panel" id="sidebar-panel">
+          <div class="sidebar-caption">ОҚУ КАБИНЕТІ</div>
+          <nav class="sidebar-nav" aria-label="Негізгі мәзір">
+            <a href="/welcome.html"><svg class="icon" aria-hidden="true"><use href="/shared/img/icons.svg#home"></use></svg>Басты бет</a>
+            <a href="/library.html"><svg class="icon" aria-hidden="true"><use href="/shared/img/icons.svg#library"></use></svg>Кітапхана</a>
+            <a href="/reading.html"><svg class="icon" aria-hidden="true"><use href="/shared/img/icons.svg#book-open"></use></svg>Кітап оқу</a>
+            <a href="/tests.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="/shared/img/icons.svg#clipboard-check"></use></svg>ҰБТ тесттері</a>
+            <a href="/mistakes.html"><svg class="icon" aria-hidden="true"><use href="/shared/img/icons.svg#rotate"></use></svg>Қателер дәптері</a>
+            <a href="/progress.html"><svg class="icon" aria-hidden="true"><use href="/shared/img/icons.svg#chart"></use></svg>Нәтижелерім</a>
+            <a href="/practice/"><svg class="icon" aria-hidden="true"><use href="/shared/img/icons.svg#grid"></use></svg>Python Practice</a>
+          </nav>
+          <div class="sidebar-foot">
+            <button class="logout" id="logout" type="button"><svg class="icon" aria-hidden="true"><use href="/shared/img/icons.svg#logout"></use></svg>Аккаунттан шығу</button>
+            <p id="logout-status" class="sidebar-status" role="status"></p>
+          </div>
+        </div>
+      </aside>
+
+      <div class="app-main">
+        <header class="app-top">
+          <span class="app-top-title">InfoByte оқу платформасы</span>
+          <a class="profile-pill home-link" href="/welcome.html">← Басты бет</a>
+        </header>
+
+        <main class="app-content page">
+          <header class="page-header">
+            <div>
+              <p class="eyebrow">ИНФОРМАТИКА · ҰБТ ДАЙЫНДЫҒЫ</p>
+              <h1>ҰБТ тесттері</h1>
+              <p class="lead">Тақырыпты таңдап, білім деңгейіңізді қысқа тест арқылы тексеріңіз.</p>
+            </div>
+          </header>
+          <p id="error" class="error" role="alert" aria-live="assertive"></p>
+          <div id="screen" aria-live="polite"></div>
+        </main>
+      </div>
+    </div>
+    <script src="/welcome.js?v=20261207-brand" defer></script>
+    <script type="module" src="/shared/tests.js?v=20261207-ai"></script>
+  </body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Пәнді таңдап, оқулық PDF-файлын InfoByte оқу кабинетінде оқыңыз.">
+  <title>Кітап оқу · InfoByte</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/shared/css/common.css?v=20261207-brand">
+  <link rel="stylesheet" href="/reading.css?v=20261207-brand">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <a class="brand" href="/welcome.html" aria-label="InfoByte басты беті"><span class="brand-logo"><img src="/shared/img/infobyte-logo.png" width="2169" height="725" alt="InfoByte"></span></a>
+        <button class="menu-toggle" type="button" aria-controls="sidebar-panel" aria-expanded="false" aria-label="Мәзірді ашу">
+          <svg class="icon icon-menu" aria-hidden="true"><use href="/shared/img/icons.svg#menu"></use></svg>
+          <svg class="icon icon-close" aria-hidden="true"><use href="/shared/img/icons.svg#x"></use></svg>
+        </button>
+      </div>
+      <div class="sidebar-panel" id="sidebar-panel">
+        <div class="sidebar-caption">ОҚУ КАБИНЕТІ</div>
+        <nav class="sidebar-nav" aria-label="Негізгі мәзір">
+          <a href="/welcome.html"><svg class="icon" aria-hidden="true"><use href="/shared/img/icons.svg#home"></use></svg>Басты бет</a>
+          <a href="/library.html"><svg class="icon" aria-hidden="true"><use href="/shared/img/icons.svg#library"></use></svg>Кітапхана</a>
+          <a href="/reading.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="/shared/img/icons.svg#book-open"></use></svg>Кітап оқу</a>
+          <a href="/tests.html"><svg class="icon" aria-hidden="true"><use href="/shared/img/icons.svg#clipboard-check"></use></svg>ҰБТ тесттері</a>
+          <a href="/mistakes.html"><svg class="icon" aria-hidden="true"><use href="/shared/img/icons.svg#rotate"></use></svg>Қателер дәптері</a>
+          <a href="/progress.html"><svg class="icon" aria-hidden="true"><use href="/shared/img/icons.svg#chart"></use></svg>Нәтижелерім</a>
+          <a href="/practice/"><svg class="icon" aria-hidden="true"><use href="/shared/img/icons.svg#grid"></use></svg>Python Practice</a>
+        </nav>
+        <div class="sidebar-note">Оқуды жалғастыру үшін пәнді таңдап, кітапты ашыңыз.</div>
+        <div class="sidebar-foot">
+          <button class="logout" id="logout" type="button"><svg class="icon" aria-hidden="true"><use href="/shared/img/icons.svg#logout"></use></svg>Аккаунттан шығу</button>
+          <p id="logout-status" class="sidebar-status" role="status"></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="app-top">
+        <span class="app-top-title">InfoByte оқу платформасы</span>
+        <a class="profile-pill" href="/welcome.html">Оқу кабинеті</a>
+      </header>
+
+      <main class="app-content reading-main">
+        <section id="catalog-view" class="catalog-view" aria-labelledby="page-title">
+          <header class="page-header">
+            <div>
+              <p class="eyebrow">Оқулықтар жинағы</p>
+              <h1 id="page-title">Кітап оқу</h1>
+              <p class="lead">Пәнді таңдаңыз да, қажет оқулықты алаңдамай оқу режимінде ашыңыз.</p>
+            </div>
+          </header>
+
+          <section class="catalog-section surface" aria-labelledby="catalog-heading">
+            <div class="catalog-heading-row">
+              <div>
+                <p class="eyebrow section-eyebrow">Пән бойынша</p>
+                <h2 id="catalog-heading">Кітаптар</h2>
+              </div>
+              <span id="book-count" class="book-count" aria-live="polite"></span>
+            </div>
+            <div id="subject-filters" class="subject-filters" role="group" aria-label="Пән бойынша сүзгі"></div>
+            <p id="catalog-status" class="catalog-status" role="status" aria-live="polite">Каталог жүктеліп жатыр…</p>
+            <div id="books-grid" class="books-grid" aria-busy="true"></div>
+          </section>
+        </section>
+
+        <section id="reader-view" class="reader-view" aria-labelledby="reader-title" hidden>
+          <div class="reader-topline">
+            <button id="back-to-books" class="back-button btn btn-secondary btn-sm" type="button"><span aria-hidden="true">←</span> Кітаптарға оралу</button>
+            <span class="reader-label">PDF ОҚУ РЕЖИМІ</span>
+          </div>
+          <header class="reader-heading">
+            <div>
+              <p id="reader-meta" class="reader-meta"></p>
+              <h1 id="reader-title"></h1>
+              <p id="reader-authors" class="reader-authors"></p>
+            </div>
+            <a id="open-pdf" class="open-pdf btn btn-primary" href="#" target="_blank" rel="noopener" hidden>PDF-ті жаңа бетте ашу <span aria-hidden="true">↗</span></a>
+          </header>
+          <p id="reader-status" class="reader-status" role="status" aria-live="polite"></p>
+          <div id="pdf-frame-wrap" class="pdf-frame-wrap" hidden>
+            <iframe id="pdf-frame" title="Кітаптың PDF оқу аймағы"></iframe>
+          </div>
+          <div id="pdf-error" class="pdf-error" role="status" hidden>
+            <span class="pdf-error-icon" aria-hidden="true">!</span>
+            <div>
+              <h2>PDF файлын ашу мүмкін болмады</h2>
+              <p id="pdf-error-text"></p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="/welcome.js?v=20261204" defer></script>
+  <script src="/reading.js" defer></script>
+</body>
+</html>

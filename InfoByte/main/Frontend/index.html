@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="InfoByte кітапханасындағы PDF оқулықтарынан тақырып іздеп, сәйкес үзінді мен бетті бірден табыңыз.">
+  <title>InfoByte — PDF оқулықтарынан іздеу</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/shared/css/common.css?v=20261207-brand">
+  <link rel="stylesheet" href="/main.css?v=20261207-brand">
+  <script src="/shared/js/common.js" defer></script>
+  <script src="/shared/js/library.js?v=20261207-search-2" defer></script>
+  <script src="/main.js?v=20261207-search-2" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="brand" href="/" aria-label="InfoByte басты беті">
+        <span class="brand-logo"><img src="/shared/img/infobyte-logo.png" width="2169" height="725" alt="InfoByte"></span>
+      </a>
+      <nav class="site-nav" aria-label="Негізгі мәзір">
+        <a class="site-nav-link is-active" href="#welcome">Іздеу</a>
+        <a class="site-nav-link" href="/reading.html">Кітап оқу</a>
+        <a class="site-nav-link" href="/tests.html">Тестілеу</a>
+        <a class="site-nav-link" href="/practice/">Python Practice</a>
+        <a class="site-nav-link" href="/progress.html">Нәтижелер</a>
+        <a class="site-nav-link" href="#about">Біз туралы</a>
+      </nav>
+      <div class="site-account">
+        <div id="guest-actions" class="guest-actions">
+          <a class="btn btn-ghost" href="/infobyte-auth/login.html">Кіру</a>
+          <a class="btn btn-primary" href="/infobyte-auth/register.html">Тіркелу</a>
+        </div>
+        <a class="btn btn-secondary" id="account-link" href="/welcome.html" hidden>
+          <svg class="icon" aria-hidden="true"><use href="/shared/img/icons.svg#user"></use></svg>
+          Жеке кабинет
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-section" aria-labelledby="welcome">
+      <div class="container hero">
+        <p class="hero-label"><span class="hero-label-dot" aria-hidden="true"></span> Информатика оқулықтарының ақылды іздеуі</p>
+        <h1 id="welcome">Кітаптан қандай <span>мәлімет</span> қажет?</h1>
+        <p class="intro">Терминді немесе тақырыпты жазыңыз — InfoByte оқулықтағы нақты үзінді мен бетті тауып береді.</p>
+
+        <div class="search-panel">
+          <form id="search" class="search-form" action="/library.html" method="get" role="search" autocomplete="off">
+            <label class="sr-only" for="term">Іздеу сөзі немесе тақырыбы</label>
+            <div class="search-field">
+              <svg class="icon" aria-hidden="true"><use href="/shared/img/icons.svg#search"></use></svg>
+              <input id="term" class="input" name="q" type="search" enterkeyhint="search"
+                     aria-describedby="search-error" maxlength="120" placeholder="Іздегіңіз келген сөзді жазыңыз…">
+            </div>
+            <button class="btn btn-primary search-submit" type="submit" aria-label="Кітаптан іздеу">
+              <svg class="icon" aria-hidden="true"><use href="/shared/img/icons.svg#search"></use></svg>
+            </button>
+          </form>
+
+          <div class="search-panel-footer">
+            <div class="search-examples" aria-label="Дайын іздеу мысалдары">
+              <span>Мысалы:</span>
+              <button class="chip" type="button" data-term="Алгоритм">Алгоритм</button>
+              <button class="chip" type="button" data-term="Цикл">Цикл</button>
+              <button class="chip" type="button" data-term="Массив">Массив</button>
+            </div>
+            <span class="search-note">PDF · нақты бет · үзінді</span>
+          </div>
+          <p class="search-error" id="search-error" hidden></p>
+          <p class="search-account-hint" id="search-account-hint" hidden>Іздеуді бастау үшін аккаунтыңызға кіріңіз. Сұрауыңыз кіруден кейін сақталады.</p>
+        </div>
+
+        <div class="hero-proof" aria-label="Іздеу артықшылықтары">
+          <span><svg class="icon" aria-hidden="true"><use href="/shared/img/icons.svg#check-circle"></use></svg> Термин бойынша</span>
+          <span><svg class="icon" aria-hidden="true"><use href="/shared/img/icons.svg#check-circle"></use></svg> Нақты бетімен</span>
+          <span><svg class="icon" aria-hidden="true"><use href="/shared/img/icons.svg#check-circle"></use></svg> Бір терезеде</span>
+        </div>
+        <p class="sr-only" id="search-announcement" role="status"></p>
+      </div>
+    </section>
+
+    <section class="container search-results" id="result" aria-labelledby="heading" aria-busy="false" hidden>
+      <div class="results-heading">
+        <h2 id="heading">Іздеу нәтижелері</h2>
+        <p id="message" hidden></p>
+      </div>
+      <p class="results-notice" id="notice" role="status" hidden></p>
+      <div class="passages" id="passages"></div>
+      <button class="btn btn-secondary" id="more" type="button" hidden>Тағы көрсету</button>
+    </section>
+
+    <section class="section features" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-heading-block">
+          <p class="eyebrow">БАРЛЫҒЫ БІР ЖЕРДЕ</p>
+          <h2 id="features-title">Дайындыққа керек құралдар.<br>Артық ештеңесіз.</h2>
+          <p>Кітаптан іздеуден бастап, тест нәтижесін талдауға дейінгі біртұтас оқу кеңістігі.</p>
+        </div>
+        <ul class="feature-grid">
+          <li class="feature feature-lead surface">
+            <div class="feature-top"><span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="/shared/img/icons.svg#library"></use></svg></span><span class="feature-index">01</span></div>
+            <h3>Кітаптан нақты ақпарат табыңыз</h3>
+            <p>Іздеу нәтижесі тек файлды емес, керекті сөйлем мен PDF бетін бірден көрсетеді.</p>
+            <a class="feature-link" href="/library.html">Кітапхананы ашу <svg class="icon" aria-hidden="true"><use href="/shared/img/icons.svg#arrow-up-right"></use></svg></a>
+          </li>
+          <li class="feature surface">
+            <div class="feature-top"><span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="/shared/img/icons.svg#book-open"></use></svg></span><span class="feature-index">02</span></div>
+            <h3>Кітап оқу</h3>
+            <p>Пәнді таңдап, керекті оқулықты браузерде ашып оқыңыз.</p>
+            <a class="feature-link" href="/reading.html">Оқулықтарды көру <svg class="icon" aria-hidden="true"><use href="/shared/img/icons.svg#arrow-up-right"></use></svg></a>
+          </li>
+          <li class="feature surface">
+            <div class="feature-top"><span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="/shared/img/icons.svg#clipboard-check"></use></svg></span><span class="feature-index">03</span></div>
+            <h3>ҰБТ тесттері</h3>
+            <p>Информатика тақырыптарын сұрақтар арқылы бекітіңіз.</p>
+            <a class="feature-link" href="/tests.html">Тестті бастау <svg class="icon" aria-hidden="true"><use href="/shared/img/icons.svg#arrow-up-right"></use></svg></a>
+          </li>
+          <li class="feature surface">
+            <div class="feature-top"><span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="/shared/img/icons.svg#rotate"></use></svg></span><span class="feature-index">04</span></div>
+            <h3>Қателер дәптері</h3>
+            <p>Қиын болған сұрақтарға қайта оралып, себебін талдаңыз.</p>
+            <a class="feature-link" href="/mistakes.html">Қателерді талдау <svg class="icon" aria-hidden="true"><use href="/shared/img/icons.svg#arrow-up-right"></use></svg></a>
+          </li>
+          <li class="feature surface">
+            <div class="feature-top"><span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="/shared/img/icons.svg#chart"></use></svg></span><span class="feature-index">05</span></div>
+            <h3>Нәтижелерім</h3>
+            <p>Дәлдік, үздік нәтиже және тақырыптық прогресті көріңіз.</p>
+            <a class="feature-link" href="/progress.html">Прогресті көру <svg class="icon" aria-hidden="true"><use href="/shared/img/icons.svg#arrow-up-right"></use></svg></a>
+          </li>
+          <li class="feature feature-dark">
+            <div class="feature-top"><span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="/shared/img/icons.svg#grid"></use></svg></span><span class="feature-index">06</span></div>
+            <h3>Бір оқу маршруты</h3>
+            <p>Іздеңіз, оқыңыз, тексеріңіз — нәтижеңіз жеке кабинетте бірге сақталады.</p>
+            <a class="feature-link" href="/welcome.html">Оқу кабинетіне өту <svg class="icon" aria-hidden="true"><use href="/shared/img/icons.svg#arrow-up-right"></use></svg></a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section guide" id="about" aria-labelledby="guide-title">
+      <div class="container guide-layout">
+        <div class="guide-copy">
+          <p class="eyebrow">INFOBYTE ТӘСІЛІ</p>
+          <h2 id="guide-title">Оқу ақпаратты табудан басталады.</h2>
+          <p>Біз интерфейсті оқушының нақты әрекетіне құрдық: сұрақ қою, деректі табу, білімді тексеру және қатені қайта қарау.</p>
+          <a class="btn btn-primary" href="/infobyte-auth/register.html">Дайындықты бастау <svg class="icon" aria-hidden="true"><use href="/shared/img/icons.svg#arrow-right"></use></svg></a>
+        </div>
+        <ol class="steps">
+          <li>
+            <span class="step-number">01</span>
+            <div><h3>Керек деректі табыңыз</h3><p>Терминді жазыңыз да, оқулықтағы анықтамасын нақты бетімен ашыңыз.</p></div>
+          </li>
+          <li>
+            <span class="step-number">02</span>
+            <div><h3>Біліміңізді тексеріңіз</h3><p>Тақырып бойынша тест тапсырып, жауаптың логикасын бірден талдаңыз.</p></div>
+          </li>
+          <li>
+            <span class="step-number">03</span>
+            <div><h3>Әлсіз тұсты бекітіңіз</h3><p>Қате сұрақтарды дәптерден қайталап, прогресті нәтижелер бөлімінен бақылаңыз.</p></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <template id="passage-template">
+    <article class="passage surface">
+      <header class="passage-header">
+        <span class="passage-icon"><svg class="icon" aria-hidden="true"><use href="/shared/img/icons.svg#file-text"></use></svg></span>
+        <h3 class="book"></h3>
+        <p class="meta">PDF беті: <strong class="page-number"></strong></p>
+      </header>
+      <p class="excerpt"></p>
+      <button class="btn btn-secondary" type="button">
+        PDF бетін ашу
+        <svg class="icon" aria-hidden="true"><use href="/shared/img/icons.svg#arrow-up-right"></use></svg>
+      </button>
+    </article>
+  </template>
+
+  <dialog id="viewer" aria-labelledby="viewer-title" aria-describedby="viewer-sentence">
+    <header class="viewer-bar">
+      <div class="viewer-heading">
+        <h2 id="viewer-title"></h2>
+        <p id="viewer-position" aria-live="polite"></p>
+      </div>
+      <div class="viewer-actions">
+        <button id="previous-page" class="btn btn-secondary" type="button" aria-label="Алдыңғы бет">←</button>
+        <button id="next-page" class="btn btn-secondary" type="button" aria-label="Келесі бет">→</button>
+        <button id="close-viewer" class="btn btn-secondary" type="button" autofocus>Жабу</button>
+      </div>
+    </header>
+    <p id="viewer-sentence" class="sr-only"></p>
+    <div id="viewer-scroll">
+      <p id="viewer-status" role="status"></p>
+      <div id="viewer-page" hidden></div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <a class="brand footer-brand" href="/" aria-label="InfoByte басты беті"><span class="brand-logo brand-logo-full"><img src="/shared/img/infobyte-logo.png" width="2169" height="725" alt="InfoByte"></span></a>
+      <span>© <span data-year></span> · Информатиканы оқыту платформасы</span>
+      <a href="#welcome">Бет басына ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

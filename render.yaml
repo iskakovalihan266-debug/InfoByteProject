@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: infobyte
+    runtime: docker
+    plan: free
+    dockerContext: ./InfoByte
+    dockerfilePath: ./InfoByte/Dockerfile
+    healthCheckPath: /
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "1"

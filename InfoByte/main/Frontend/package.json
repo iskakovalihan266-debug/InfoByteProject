@@ -1,0 +1,12 @@
+{
+  "name": "infobyte-practice-ui",
+  "private": true,
+  "scripts": {
+    "test:practice": "node --test test/practice.test.cjs"
+  },
+  "dependencies": {
+    "monaco-editor": "0.52.2",
+    "pyodide": "0.29.3",
+    "playwright-core": "1.56.1"
+  }
+}

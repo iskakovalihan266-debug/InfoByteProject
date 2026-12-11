@@ -1,0 +1,20 @@
+# Secrets and machine-local files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.aws/
+.codex/
+.agents/
+
+# Dependencies and generated files
+.venv/
+node_modules/
+__pycache__/
+*.py[cod]
+InfoByte/tmp/
+*.log
+*.sqlite
+*.sqlite3
+.DS_Store
